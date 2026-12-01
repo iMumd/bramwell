@@ -4,7 +4,7 @@
 
 # Reels, but civilised.
 
-Bramwell is an ink & scribble 2D animation skill for Claude. Describe a reel; it researches the hook, writes the script, draws the scenes, records the voice, adds the sound and hands you a 1080×1920 MP4.
+Bramwell is an open-source ink & scribble 2D animation skill for Claude. Describe a reel; it researches the hook, writes the script, casts a narrator, draws the cast in a set, records the voice, adds the sound and hands you a 1080×1920 MP4. Every part of it can be customised.
 
 <p><img src="docs/assets/reel-strip.png" alt="Frames from the opening reel" width="100%"></p>
 
@@ -15,10 +15,13 @@ Bramwell is an ink & scribble 2D animation skill for Claude. Describe a reel; it
 | | |
 |---|---|
 | **Ink engine** | Wobbly hand-drawn lines that boil on twos, stroke-on reveals, squash-and-stretch, paper grain. Deterministic: every frame is a pure function of time. |
-| **A cast, not a mascot** | Random characters: 8 hairstyles, 5 faces, 10 poses. They blink, talk, wave, walk and draw themselves on. Nobody repeats. |
+| **A cast, not a mascot** | Random characters: 8 hairstyles, 5 faces, 10 poses, 6 accessories. They blink, talk, wave, walk and draw themselves on. Nobody repeats. |
+| **Sets & props** | 7 ink sets (office, studio, podcast, park, city, living room) and 22 props, drawn in soft ink so the cast pops. |
+| **Openers** | 7 premium intros with their own sound cues: ink splat, pen title, walk-in, countdown, cast call, logo sting, scratch reveal. |
 | **Scribble language** | Underline, circle, arrow, burst, squiggle, scratch-out, hatch, bubble, sketch frame, spiral, plus ink wipes and splats. |
 | **Hooks & scripts** | A trend check every time, three-layer hooks scored on a rubric, five-beat scripts in the Bramwell voice. |
-| **Voice, SFX, music** | ElevenLabs Eleven v4 narration with word timings, AI sound effects, Eleven Music beds. An offline procedural kit fills the rest. |
+| **Voice, SFX, music** | Narration auto-cast from the script's tone (14 voices), Eleven v4 with word timings, AI sound effects, Eleven Music beds. An offline procedural kit fills the rest. |
+| **Make it yours** | `bramwell.config.json` for palette, fonts and voices; `extend.js` for new hairs, poses, props, sets and openers. MIT licensed. |
 | **Mix & delivery** | One timeline for picture and sound, music ducked under the voice, −14 LUFS / −1.5 dBTP. Always Reel size. |
 | **Visual QA** | Contact sheets with Instagram safe-zone guides that Claude reviews and fixes before you see anything. |
 
@@ -27,11 +30,10 @@ Bramwell is an ink & scribble 2D animation skill for Claude. Describe a reel; it
 ```bash
 git clone https://github.com/iMumd/bramwell.git
 cp -r bramwell/skill/bramwell-motion ~/.claude/skills/
-node ~/.claude/skills/bramwell-motion/scripts/setup.mjs            # check
-node ~/.claude/skills/bramwell-motion/scripts/setup.mjs --install  # Playwright + Chromium
+node ~/.claude/skills/bramwell-motion/scripts/setup.mjs   # installs what's missing, asks for your ElevenLabs key
 ```
 
-Needs Node 18+ and FFmpeg. ElevenLabs is optional: set `ELEVENLABS_API_KEY` in your shell profile.
+Needs Node 18+ and FFmpeg. ElevenLabs is optional: the key is entered with hidden input, verified and stored in `~/.config/bramwell-motion/` (chmod 600). `ELEVENLABS_API_KEY` works too.
 
 ### Make a reel
 
@@ -40,6 +42,7 @@ Ask Claude: *"Make a Bramwell reel about …"*. It works in three gates: plan, s
 ```bash
 S=~/.claude/skills/bramwell-motion
 node $S/scripts/new.mjs reels/my-reel --title "My reel"
+node $S/scripts/eleven.mjs cast reels/my-reel                         # who narrates, and why
 node $S/scripts/eleven.mjs tts reels/my-reel --yes                    # narration + word timings
 node $S/engine/render.mjs reels/my-reel --stills auto --sheet --guides
 node $S/scripts/sound.mjs reels/my-reel                               # mix, measured
@@ -53,6 +56,14 @@ skill/bramwell-motion/   the skill: SKILL.md, engine/, audio/, scripts/, referen
 reels/opening/           the launch reel, source to final MP4
 # website: github.com/iMumd/bramwell.me (separate repo)
 ```
+
+### Docs
+
+The full guide, API and tips live at **[docs.bramwell.me](https://docs.bramwell.me)**.
+
+### Contributing
+
+New props, sets, openers and voices are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Brand
 
