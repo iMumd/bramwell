@@ -11,6 +11,7 @@ import { C, scrawl, ellipse, coil, fill, line, smooth, wobble, shadow } from './
 export const HAIRS = ['messy', 'pony', 'bun', 'short', 'bald', 'spiky', 'cap', 'long'];
 export const FACES = ['sarcastic', 'deadpan', 'smile', 'open'];
 export const POSES = ['down', 'wave', 'point', 'think', 'shrug', 'pen', 'crossed'];
+export { SH, HIP };
 const POSE_FACE = { down: 'sarcastic', wave: 'smile', point: 'sarcastic', think: 'deadpan', shrug: 'sarcastic', pen: 'smile', crossed: 'deadpan', cheer: 'open', hold: 'smile' };
 
 const SH = [100, 110], HIP = [100, 166];
@@ -68,7 +69,49 @@ const L = (raw, o = {}) => ({ k: 'line', raw, o });
 const RAW = (pts, o = {}) => ({ k: 'raw', pts, o }); // already-smooth points
 const F = (draw) => ({ k: 'fn', draw });
 
+// ---------------------------------------------------------------- extend
+// Add your own hairstyles, poses and accessories without touching this file:
+//   extendCast({
+//     hairs: { mohawk: ({ L, r }) => [L([[100, 30], [100, 8]], { w: 4 })] },
+//     poses: { salute: [[SH, [86, 128], [80, 150]], [SH, [124, 92], [104, 56]]] },
+//     accessories: { monocle: ({ F, C }) => [F(ctx => { … })] },
+//   });
+// Coordinates are the character's own 200 × 232 space (head centre 100,65 r≈32;
+// shoulders 100,110; hips 100,166; feet y 224).
+const CUSTOM_HAIR = {};
+const ACCESSORIES = {
+  headphones: ({ F, C }) => [F((ctx) => {
+    ctx.lineWidth = 3.2; ctx.strokeStyle = C.ink; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(100, 64, 38, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+    for (const x of [60, 128]) { ctx.beginPath(); ctx.roundRect(x, 54, 12, 24, 5); ctx.fillStyle = C.olive; ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); }
+  })],
+  beret: ({ F, C }) => [F((ctx) => {
+    ctx.beginPath(); ctx.ellipse(94, 36, 36, 13, -0.12, 0, Math.PI * 2); ctx.fillStyle = C.olive; ctx.fill();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(96, 23); ctx.lineTo(99, 15); ctx.stroke();
+  })],
+  bowtie: ({ F, C }) => [F((ctx) => {
+    ctx.beginPath(); ctx.moveTo(100, 104); ctx.lineTo(88, 98); ctx.lineTo(88, 110); ctx.closePath();
+    ctx.moveTo(100, 104); ctx.lineTo(112, 98); ctx.lineTo(112, 110); ctx.closePath();
+    ctx.fillStyle = C.olive; ctx.fill(); ctx.lineWidth = 1.8; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round'; ctx.stroke();
+  })],
+  scarf: ({ L, C }) => [L([[82, 98], [100, 104], [118, 98]], { w: 7, color: C.olive }), L([[110, 102], [114, 126]], { w: 6, color: C.olive })],
+  mustache: ({ L }) => [L([[86, 82], [93, 78], [100, 81], [107, 78], [114, 82]], { w: 3, noWobble: true })],
+  earring: ({ F, C }) => [F((ctx) => { ctx.beginPath(); ctx.arc(134, 80, 3.2, 0, Math.PI * 2); ctx.fillStyle = C.olive; ctx.fill(); })],
+};
+export const ACCESSORY_NAMES = Object.keys(ACCESSORIES);
+
+export function extendCast({ hairs = {}, poses = {}, accessories = {}, faces = [] } = {}) {
+  for (const [k, fn] of Object.entries(hairs)) { CUSTOM_HAIR[k] = fn; if (!HAIRS.includes(k)) HAIRS.push(k); }
+  for (const [k, arms] of Object.entries(poses)) { ARMS[k] = arms; if (!POSES.includes(k)) POSES.push(k); }
+  for (const [k, fn] of Object.entries(accessories)) { ACCESSORIES[k] = fn; if (!ACCESSORY_NAMES.includes(k)) ACCESSORY_NAMES.push(k); }
+  for (const f of faces) if (!FACES.includes(f)) FACES.push(f);
+}
+/** Building blocks handed to custom hair/accessory functions. */
+const kit = (r) => ({ L, RAW, F, C, smooth, coil, r });
+
 function hairOps(kind, r) {
+  if (CUSTOM_HAIR[kind]) return CUSTOM_HAIR[kind](kit(r));
   switch (kind) {
     case 'messy': return [
       RAW(smooth(coil(100, 58, 35, 198, 342, 6, 9.5, r, 0, 1.5))),
@@ -225,6 +268,7 @@ export function buildOps(spec, st = {}, t = 0) {
   ops.push(L([[69, 62], [64, 66], [65, 74], [70, 76]], { noWobble: true }), L([[131, 62], [136, 66], [135, 74], [130, 76]], { noWobble: true }));
   ops.push({ k: 'ell', cx: 100, cy: 65, rx: 32, ry: 33, fill: C.white });
   ops.push(...hairOps(spec.hair, r));
+  for (const a of spec.accessories || []) if (ACCESSORIES[a]) ops.push(...ACCESSORIES[a](kit(r)));
   ops.push(...faceOps(face, spec.glasses, look, blink));
   ops.push({ k: 'pop' });
   return ops;

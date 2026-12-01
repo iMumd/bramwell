@@ -22,6 +22,9 @@ export async function loadImage(src) {
 (async () => {
   try {
     await fonts();
+    // optional per-project customisation: bramwell.config.json (+ its extend.js)
+    const res = await fetch('/p/bramwell.config.json').catch(() => null);
+    if (res && res.ok) { const { applyConfig } = await import('./lib/config.js'); await applyConfig(await res.json()); }
     const scene = await import(q.get('scene') || '/p/scene.js');
     const { W = 1080, H = 1920 } = scene.meta || {};
     const cv = document.getElementById('c');

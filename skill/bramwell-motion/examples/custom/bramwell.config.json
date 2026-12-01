@@ -1,0 +1,5 @@
+{
+  "brand": { "colors": { "olive": "#1F3A5F", "paper": "#FBF7F0", "sage": "#E8EEF5", "moss": "#A9B8C9" } },
+  "extend": "extend.js",
+  "audio": { "voice": "auto" }
+}

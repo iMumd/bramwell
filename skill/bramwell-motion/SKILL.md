@@ -1,6 +1,6 @@
 ---
 name: bramwell-motion
-description: "Bramwell — ink & scribble 2D animation for Instagram Reels: hooks and scripts from current trends, hand-drawn characters, stroke-on scribbles, ElevenLabs voice, SFX and music, mixed and rendered to a 1080×1920 MP4. Use for any Bramwell reel, ink/doodle/whiteboard-style animation, or 'make a reel' request in the Bramwell look."
+description: "Bramwell — open-source ink & scribble 2D animation for Instagram Reels: trend-checked hooks and scripts, a random hand-drawn cast with sets and props, stroke-on scribbles, premium openers, auto-cast ElevenLabs narration, SFX and music, mixed and rendered to a 1080×1920 MP4. Fully customisable (brand, cast, props, sets, openers, voices). Use for any Bramwell reel, ink/doodle/whiteboard-style animation, or 'make a reel' request in the Bramwell look."
 ---
 
 # Bramwell Motion — "Reels, but civilised."
@@ -14,12 +14,16 @@ The skill is self-contained: its own ink engine (`engine/`), renderer, ElevenLab
 2. **Brand:** Paper `#F6F4EC`, Sage `#EDEFE1`, Olive `#3D4535` (the only accent), Ink `#2B2F25`. Newsreader for statements, Inter for everything else. Flat. No gradients, glow, emoji or exclamation marks in brand graphics. Use the logo files and the `logo()`/`mark()` components; never redraw the scribble mark.
 3. **Scribbles:** one or two per frame, never more than three. Olive for emphasis, ink for drawing.
 4. **Determinism:** every frame is a pure function of `t` and seeds. No `Date.now()`, no `Math.random()`, no state carried between frames.
-5. **Secrets:** read `ELEVENLABS_API_KEY` from the environment only. Never print it, log it, commit it, or ask the user to paste it.
+5. **Secrets:** the ElevenLabs key comes from `ELEVENLABS_API_KEY` or `~/.config/bramwell-motion/credentials.json` (written by `setup.mjs --key`). Never print it, log it, commit it, or ask the user to paste it into chat; if it's missing, tell them to type `! node <skill>/scripts/setup.mjs --key`.
 6. **Paid calls need a yes.** ElevenLabs commands are dry runs without `--yes`. Show the estimate, then run them once the user has approved the plan (Gate A covers it).
 7. User projects live outside the skill folder. Never write user data into `skill/`.
 
 ## 1 · Setup (once per machine)
-`node <skill>/scripts/setup.mjs` is a read-only check. `--install` adds Playwright + Chromium to `~/.cache/bramwell-motion/toolkit`; ask before installing. FFmpeg and Node 18+ are required. ElevenLabs is optional: without it, the procedural kit still covers SFX and a music bed.
+- Check: `node <skill>/scripts/setup.mjs --check` (read-only, never prompts).
+- The user runs the interactive setup themselves: `! node <skill>/scripts/setup.mjs`. It installs Playwright + Chromium on request, asks for the ElevenLabs key with hidden input, verifies it, stores it `chmod 600`, and sets the default narrator (`auto` recommended).
+- `--install` alone adds Playwright + Chromium to `~/.cache/bramwell-motion/toolkit`; ask before installing.
+- FFmpeg and Node 18+ are required. ElevenLabs is optional: without it, the procedural kit still covers SFX and a music bed.
+- A project can carry `bramwell.config.json` (brand, cast, voices, extensions). Read it before planning; see `reference/customize.md`.
 
 ## 2 · The workflow: three gates
 The user reviews three times. Everything between gates is your internal QA.
@@ -27,7 +31,8 @@ The user reviews three times. Everything between gates is your internal QA.
 **Gate A · Plan (one message).**
 - *Hook:* run the trend check in `reference/trends.md` (two or three web searches, dated), then write **3 hooks** with `reference/hooks.md`. Each hook has three layers: the spoken line, the on-screen text, and the 0–3 s motion. Recommend one.
 - *Script:* a beat table (Beat | Voice | Picture | Sound) from `reference/scripts.md`. Use ~2.5 spoken words per second and a 20–35 s target.
-- *Voice:* George (British, warm) by default; alternatives are in `reference/sound.md`. Give the estimated credits.
+- *Voice:* casting is automatic unless the user or the project config names a voice. Run `eleven.mjs cast <proj>` on the draft script: it reads the tone (dry, story, energetic, teach, warm, formal, playful) with the hook weighted highest, and picks a voice plus v4 settings. Say who was cast and why in one line; the user can swap. Give the estimated credits.
+- *Direction:* run `scripts/direct.mjs <proj>` on the draft script. It picks the opener, the set, a pose and a scribble per beat, a transition for every cut and the sound cues, each with a reason (`reference/direction.md`). Present it as one line per beat; keep what's right, overrule what isn't. Re-run it after narration so the cuts land in the breaths.
 - *Sound:* the signature SFX list (ElevenLabs), the procedural fill, and the music (Eleven Music or the procedural bed).
 - The user approves or edits it all in one reply.
 
@@ -44,7 +49,9 @@ The user reviews three times. Everything between gates is your internal QA.
 S=<skill>                                         # this folder
 node $S/scripts/new.mjs reels/my-reel --title "…" # scaffold from templates/reel
 node $S/scripts/eleven.mjs credits                # free: plan + credits left
-node $S/scripts/eleven.mjs tts reels/my-reel --script audio/script.txt [--voice ID] --yes
+node $S/scripts/eleven.mjs cast reels/my-reel                  # free: who narrates and why
+node $S/scripts/direct.mjs reels/my-reel                        # free: opener, set, poses, scribbles, transitions, cues
+node $S/scripts/eleven.mjs tts reels/my-reel --yes               # --voice auto (default) or an id
 node $S/scripts/eleven.mjs sfx-batch reels/my-reel --plan audio/sfx-plan.json --yes
 node $S/scripts/eleven.mjs music reels/my-reel --prompt "…" --ms 25000 --yes
 node $S/engine/render.mjs reels/my-reel --stills auto --sheet --guides   # look at it
@@ -56,7 +63,11 @@ Previews can use `--scale 0.5` for speed; they are still delivered at 1080×1920
 
 ## 4 · Engine at a glance (details: `reference/animation.md`)
 - `ink.js` — `paper`, `scrawl` (wobbly stroke with stroke-on), `line`, `ellipse`, `coil`, `shadow`.
-- `cast.js` — `makeCharacter(seed, {hair, pose, face, glasses, tie})`, `makeCast`, `drawCharacter(ctx, spec, {x, y, s, t, pose, from, poseK, face, talk, walk, reveal, pop, look, tilt})`.
+- `cast.js` — `makeCharacter(seed, {hair, pose, face, glasses, tie, accessories})`, `makeCast`, `drawCharacter(ctx, spec, {x, y, s, t, pose, from, poseK, face, talk, walk, reveal, pop, look, tilt, flip})`, `extendCast({hairs, poses, accessories})`.
+- `env.js` — `set(ctx, 'office'|'studio'|'podcast'|'park'|'city'|'livingRoom'|'blank', {W, H, ground, p, t, tone})`, `prop(ctx, name, {x, y, s, p, t})` for 22 props, `ground`, `defineProp`, `defineSet`.
+- `openers.js` — `OPENERS.inkSplat | penTitle | walkIn | countdown | castCall | logoSting | scratchReveal` with `.draw(ctx, t, o)`, `.cues(at)`, `.dur`, `.overlap`.
+- `transitions.js` — `transition(ctx, 'inkWipe'|'inkIris'|'scribbleOut'|'paperSlide'|'hatchWipe'|'blink'|'cut', t, at, o)`, `playPlan(ctx, t, plan)`, `defineTransition`.
+- `director.js` — `direct(script, {words, tone})` → plan, `beatAt(plan, t)`, plus the pickers (`hookFamily`, `pickSet`, `pickPose`, `stressWord`, `pickScribble`, `pickTransition`).
 - `scribbles.js` — `underline`, `circle`, `arrow`, `burst`, `squiggle`, `scratch`, `hatch`, `bubble`, `frame`, `spiral`, `check`, `heart`, `sparkle`, `splat`, `inkWipe`.
 - `type.js` — `layout` (word boxes), `words` (rise/ink/pop/type), `find`/`span` (to annotate the exact word), `captions` (voice-synced), `label`.
 - `brand.js` — `logo`, `mark`, `chrome`, `card`, `button`, `toast`, `guides`.
@@ -69,10 +80,16 @@ Previews can use `--scale 0.5` for speed; they are still delivered at 1080×1920
 | `reference/hooks.md` | Gate A: hook families, three-layer hooks, first-3-seconds motion |
 | `reference/scripts.md` | Gate A: reel formats, beat sheets, the Bramwell voice, writing for Eleven v4 |
 | `reference/animation.md` | Building `scene.js`: ink principles, engine API, motion recipes |
-| `reference/sound.md` | Voice choice, ElevenLabs SFX/music prompts, cue design, mix targets |
+| `reference/sound.md` | Voice casting, ElevenLabs SFX/music prompts, cue design, mix targets |
+| `reference/direction.md` | How the auto-director decides, and how to overrule it |
+| `reference/openers-and-sets.md` | Choosing an opener for the hook, building a set, props and staging |
+| `reference/customize.md` | `bramwell.config.json`, brand overrides, custom hairs/poses/props/sets/openers/voices |
+| `reference/tips.md` | What separates a good Bramwell reel from a great one |
 | `reference/review.md` | The visual feedback loop and the pre-delivery checklist |
 | `reference/brand.md` | Colour, type, logo, voice and do/don't details |
 | `examples/gallery/` | The cast and every scribble on one board (also the smoke test) |
+| `examples/sets/`, `examples/openers/`, `examples/transitions/` | Every set, opener and transition back to back |
+| `examples/custom/` | A project with `bramwell.config.json` + `extend.js` (new hair, pose, prop, colours) |
 | `templates/reel/` | The starting point for a new reel |
 
 Be truthful in reports: say what you measured (LUFS, frame checks) and what you only inferred. Nobody here can hear like a human. Say so when a mix needs ears.
