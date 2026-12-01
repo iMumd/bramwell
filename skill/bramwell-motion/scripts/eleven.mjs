@@ -10,6 +10,7 @@
 //   node eleven.mjs sfx-batch <project> --plan audio/sfx-plan.json [--yes]     plan: [{ "name","prompt","dur" }]
 //   node eleven.mjs music <project> --prompt "..." --ms 24000 [--out audio/music.mp3] [--yes]
 //
+// Output: --format mp3_44100_128 (default, all plans); 192 kbps / PCM need Creator+.
 // The key is read from ELEVENLABS_API_KEY only. It is never printed, logged
 // or written to disk. Request receipts (no key) are saved next to outputs.
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
@@ -72,7 +73,7 @@ const cmds = {
       voice_settings: { stability: +opt('stability', 0.45), similarity_boost: +opt('similarity', 0.8), style: +opt('style', 0.3), use_speaker_boost: true, speed: +opt('speed', 1.0) },
     };
     if (!flag('yes')) return plan(`TTS ${script.length} chars, voice ${voice}, model ${model}`, `~${script.length} credits`, { ...body, text: script.slice(0, 160) + (script.length > 160 ? '…' : '') });
-    const d = await api('POST', `/v1/text-to-speech/${voice}/with-timestamps?output_format=mp3_44100_192`, body);
+    const d = await api('POST', `/v1/text-to-speech/${voice}/with-timestamps?output_format=${opt('format', 'mp3_44100_128')}`, body);
     await mkdir(path.dirname(out), { recursive: true });
     await writeFile(out + '.mp3', Buffer.from(d.audio_base64, 'base64'));
     const words = alignToWords(d.normalized_alignment || d.alignment);
@@ -88,7 +89,7 @@ const cmds = {
     if (!flag('yes')) return plan(`SFX → ${j.out}`, est, body);
     const out = P(j.out);
     if (existsSync(out) && !flag('overwrite')) { console.log(`skip (exists): ${j.out}`); return; }
-    const audio = await api('POST', '/v1/sound-generation?output_format=mp3_44100_192', body, { binary: true });
+    const audio = await api('POST', `/v1/sound-generation?output_format=${opt('format', 'mp3_44100_128')}`, body, { binary: true });
     await mkdir(path.dirname(out), { recursive: true });
     await writeFile(out, audio);
     await writeFile(out + '.json', JSON.stringify({ source: 'ElevenLabs sound-generation', when: new Date().toISOString(), ...body }, null, 2));
@@ -104,7 +105,7 @@ const cmds = {
     const body = { prompt: opt('prompt'), music_length_ms: +opt('ms', 24000) };
     if (!body.prompt) throw Error('music needs --prompt');
     if (!flag('yes')) return plan('Eleven Music', 'plan-dependent (check your dashboard)', body);
-    const audio = await api('POST', '/v1/music?output_format=mp3_44100_192', body, { binary: true });
+    const audio = await api('POST', `/v1/music?output_format=${opt('format', 'mp3_44100_128')}`, body, { binary: true });
     const out = P(opt('out', 'audio/music.mp3'));
     await mkdir(path.dirname(out), { recursive: true });
     await writeFile(out, audio);
