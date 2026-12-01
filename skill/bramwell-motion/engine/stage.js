@@ -39,6 +39,8 @@ export async function loadImage(src) {
     };
     window.grab = (type = 'image/png') => cv.toDataURL(type, 0.95);
     window.__meta = scene.meta;
+    window.__cues = () => (scene.cues ? scene.cues() : []);
+    window.__sound = scene.sound || null;
     window.__ready = true;
   } catch (e) { window.__error = String(e && e.stack || e); console.error(e); }
 })();

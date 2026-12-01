@@ -6,6 +6,7 @@
 //   node render.mjs <project> --out renders/final-v1.mp4 --audio audio/mix.wav        (1080x1920)
 //   node render.mjs <project> --out renders/overlay.mov --alpha                         (ProRes 4444)
 //   node render.mjs <project> --out renders/overlay.webm --alpha                        (VP9 + alpha)
+//   node render.mjs <project> --cues        (writes cache/cues.json for scripts/sound.mjs)
 //
 // <project> holds scene.js (and its assets). Every frame is a pure function
 // of t, so any range can be re-rendered identically.
@@ -71,7 +72,13 @@ try {
     return Buffer.from(d.slice(d.indexOf(',') + 1), 'base64');
   };
 
-  if (opt('stills')) {
+  if (flag('cues')) {
+    const data = { meta, sound: await page.evaluate(() => window.__sound), cues: await page.evaluate(() => window.__cues()) };
+    const f = path.resolve(project, 'cache/cues.json');
+    await mkdir(path.dirname(f), { recursive: true });
+    await writeFile(f, JSON.stringify(data, null, 1));
+    console.log(`cues: ${data.cues.length} → ${path.relative(process.cwd(), f)}`);
+  } else if (opt('stills')) {
     const ts = opt('stills') === 'auto' ? Array.from({ length: 12 }, (_, i) => +(from + ((to - from) * (i + 0.5)) / 12).toFixed(2)) : opt('stills').split(',').map(Number);
     const dir = path.resolve(project, opt('dir', 'cache/stills'));
     await mkdir(dir, { recursive: true });
