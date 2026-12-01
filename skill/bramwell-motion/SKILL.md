@@ -63,7 +63,7 @@ Previews can use `--scale 0.5` for speed; they are still delivered at 1080×1920
 
 ## 4 · Engine at a glance (details: `reference/animation.md`)
 - `ink.js` — `paper`, `scrawl` (wobbly stroke with stroke-on), `line`, `ellipse`, `coil`, `shadow`.
-- `cast.js` — `makeCharacter(seed, {hair, pose, face, glasses, tie, accessories})`, `makeCast`, `drawCharacter(ctx, spec, {x, y, s, t, pose, from, poseK, face, talk, walk, reveal, pop, look, tilt, flip})`, `extendCast({hairs, poses, accessories})`.
+- `cast.js` — `makeCharacter(seed, {hair, pose, face, glasses, tie, accessories})`, `makeCast`, `drawCharacter(ctx, spec, {x, y, s, t, pose, from, poseK, face, talk, walk, legs: 'sit'|'sitCross', reveal, pop, look, tilt, flip})`, `extendCast({hairs, poses, accessories})`.
 - `env.js` — `set(ctx, 'office'|'studio'|'podcast'|'park'|'city'|'livingRoom'|'blank', {W, H, ground, p, t, tone})`, `prop(ctx, name, {x, y, s, p, t})` for 22 props, `ground`, `defineProp`, `defineSet`.
 - `openers.js` — `OPENERS.inkSplat | penTitle | walkIn | countdown | castCall | logoSting | scratchReveal` with `.draw(ctx, t, o)`, `.cues(at)`, `.dur`, `.overlap`.
 - `transitions.js` — `transition(ctx, 'inkWipe'|'inkIris'|'scribbleOut'|'paperSlide'|'hatchWipe'|'blink'|'cut', t, at, o)`, `playPlan(ctx, t, plan)`, `defineTransition`.

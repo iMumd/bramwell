@@ -31,6 +31,9 @@ export const ARMS = {
 export const LEGS = {
   stand: [[HIP, [92, 196], [88, 224]], [HIP, [108, 196], [112, 224]]],
   step:  [[HIP, [92, 196], [86, 224]], [HIP, [110, 190], [124, 214]]],
+  // seated: place the character with its feet on the floor; hips land ~62 units above (a sofa seat at the same scale)
+  sit:      [[HIP, [80, 172], [82, 224]], [HIP, [120, 172], [118, 224]]],
+  sitCross: [[HIP, [122, 176], [116, 224]], [HIP, [134, 160], [160, 194]]],   // one leg crossed over the other, foot dangling
 };
 
 /** Make a random character spec from a seed. Override any field. */
@@ -314,7 +317,7 @@ export function renderOps(ctx, ops, { seed = 1, b = 0, reveal = 1, boilAmp = 1 }
 /**
  * Draw a character.
  * st: { x, y (feet centre, px), s (scale), t, pose, from, poseK, face, talk,
- *       walk, look, tilt, reveal (draw-on 0..1), pop (0..1 squash-in),
+ *       walk, legs ('stand'|'step'|'sit'|'sitCross'), look, tilt, reveal (draw-on 0..1), pop (0..1 squash-in),
  *       flip, alpha, boilFps, still, shadow }
  */
 export function drawCharacter(ctx, spec, st = {}) {
