@@ -1,0 +1,9 @@
+This reel cost nothing. Not even an animator.
+
+It's Bramwell. A free animation skill for Claude.
+
+You type one sentence. It writes the hook, draws the cast, picks a voice, and adds the sound.
+
+Every reel gets a new cast. Nobody repeats.
+
+Free and open source. Get it at bramwell dot me.

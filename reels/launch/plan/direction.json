@@ -1,0 +1,211 @@
+{
+  "hook": {
+    "text": "This reel cost nothing. Not even an animator.",
+    "family": "contrarian",
+    "why": "pushes against common advice"
+  },
+  "opener": {
+    "name": "inkSplat",
+    "why": "fits a contrarian hook"
+  },
+  "set": {
+    "set": "office",
+    "why": "forced"
+  },
+  "tone": "dry",
+  "energy": 1,
+  "duration": 23,
+  "beats": [
+    {
+      "i": 0,
+      "text": "This reel cost nothing. Not even an animator.",
+      "kind": "hook",
+      "start": 0.15,
+      "end": 3.27,
+      "pose": "point",
+      "stress": {
+        "word": "animator.",
+        "at": 2.63
+      },
+      "scribble": {
+        "kind": "scratch",
+        "why": "\"animator.\" is what's being dismissed; scratch it out",
+        "at": 2.58
+      }
+    },
+    {
+      "i": 1,
+      "text": "It's Bramwell. A free animation skill for Claude.",
+      "kind": "point",
+      "start": 3.67,
+      "end": 7.19,
+      "pose": "cheer",
+      "stress": {
+        "word": "animation",
+        "at": 5.27
+      },
+      "scribble": {
+        "kind": "underline",
+        "why": "stress word",
+        "at": 5.22
+      },
+      "transitionIn": {
+        "name": "inkWipe",
+        "at": 3.47,
+        "dur": 0.6,
+        "why": "topic change: ink wipe"
+      }
+    },
+    {
+      "i": 2,
+      "text": "You type one sentence. It writes the hook, draws the cast, picks a voice, and adds the sound.",
+      "kind": "point",
+      "start": 7.27,
+      "end": 13.23,
+      "pose": "down",
+      "stress": {
+        "word": "sound.",
+        "at": 12.63
+      },
+      "scribble": {
+        "kind": "underline",
+        "why": "stress word",
+        "at": 12.58
+      },
+      "transitionIn": {
+        "name": "inkIris",
+        "at": 7.23,
+        "dur": 0.7,
+        "why": "an iris on the subject, so two inkWipes don't run back to back"
+      }
+    },
+    {
+      "i": 3,
+      "text": "Every reel gets a new cast. Nobody repeats.",
+      "kind": "proof",
+      "start": 13.43,
+      "end": 16.67,
+      "pose": "cheer",
+      "stress": {
+        "word": "new",
+        "at": 14.47
+      },
+      "scribble": {
+        "kind": "sparkle",
+        "why": "\"new\" reads as sparkle",
+        "at": 14.42
+      },
+      "transitionIn": {
+        "name": "inkWipe",
+        "at": 13.33,
+        "dur": 0.6,
+        "why": "topic change: ink wipe"
+      }
+    },
+    {
+      "i": 4,
+      "text": "Free and open source. Get it at bramwell dot me.",
+      "kind": "cta",
+      "start": 16.87,
+      "end": 20.55,
+      "pose": "wave",
+      "stress": {
+        "word": "bramwell",
+        "at": 19.23
+      },
+      "scribble": {
+        "kind": "underline",
+        "why": "stress word",
+        "at": 19.18
+      },
+      "transitionIn": {
+        "name": "inkWipe",
+        "at": 16.77,
+        "dur": 0.6,
+        "why": "ink wipe into the end card (house style)"
+      }
+    }
+  ],
+  "cues": [
+    {
+      "t": 0,
+      "sfx": "pen",
+      "gain": -16,
+      "why": "opener texture"
+    },
+    {
+      "t": 2.58,
+      "sfx": "scratch",
+      "gain": -12
+    },
+    {
+      "t": 3.17,
+      "sfx": "wipe",
+      "gain": -11
+    },
+    {
+      "t": 3.72,
+      "sfx": "pop",
+      "gain": -13,
+      "rate": 1.06,
+      "why": "cheer pose"
+    },
+    {
+      "t": 5.22,
+      "sfx": "pen",
+      "gain": -12
+    },
+    {
+      "t": 6.88,
+      "sfx": "splat",
+      "gain": -11
+    },
+    {
+      "t": 7.32,
+      "sfx": "pop",
+      "gain": -13,
+      "rate": 1.08,
+      "why": "down pose"
+    },
+    {
+      "t": 12.58,
+      "sfx": "pen",
+      "gain": -12
+    },
+    {
+      "t": 13.03,
+      "sfx": "wipe",
+      "gain": -11
+    },
+    {
+      "t": 13.48,
+      "sfx": "pop",
+      "gain": -13,
+      "rate": 1,
+      "why": "cheer pose"
+    },
+    {
+      "t": 14.42,
+      "sfx": "chime",
+      "gain": -12
+    },
+    {
+      "t": 16.47,
+      "sfx": "wipe",
+      "gain": -11
+    },
+    {
+      "t": 16.92,
+      "sfx": "pop",
+      "gain": -13,
+      "rate": 1.05,
+      "why": "wave pose"
+    },
+    {
+      "t": 19.18,
+      "sfx": "pen",
+      "gain": -12
+    }
+  ],
+  "notes": []
+}

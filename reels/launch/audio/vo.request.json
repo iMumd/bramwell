@@ -1,0 +1,14 @@
+{
+  "when": "2026-12-01T13:10:27.482Z",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "cast": null,
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "use_speaker_boost": true,
+    "speed": 1
+  },
+  "chars": 286
+}
