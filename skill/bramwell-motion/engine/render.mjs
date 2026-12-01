@@ -57,7 +57,7 @@ try {
   const { chromium } = loadPlaywright();
   browser = await chromium.launch({ headless: true, ...(process.env.BRAMWELL_CHROMIUM ? { executablePath: process.env.BRAMWELL_CHROMIUM } : {}) });
   const page = await browser.newPage();
-  const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); }); // optional files (e.g. vo.words.json) may 404
   const qs = new URLSearchParams({ scene: '/p/scene.js', scale: String(scale), guides: flag('guides') ? '1' : '0', alpha: alpha ? '1' : '0' });
   await page.goto(`http://127.0.0.1:${server.address().port}/engine/stage.html?${qs}`);
   await page.waitForFunction(() => window.__ready === true || window.__error, {}, { timeout: 60000 });
