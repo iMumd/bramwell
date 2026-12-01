@@ -15,13 +15,13 @@
   <a href="https://bramwell.me">bramwell.me</a>
 </p>
 
-<p align="center"><img src="docs/assets/hero.gif" alt="The Bramwell cast: hand-drawn ink characters around an easel" width="100%"></p>
+<p align="center"><img src="docs/assets/hero.svg" alt="Reels, but civilised. A pen draws a reel in ink." width="100%"></p>
 
 ## How it works
 
-<img src="docs/assets/how-it-works.png" alt="1. You ask Claude. 2. It plans and draws. 3. You get the reel." width="100%">
+<img src="docs/assets/how-it-works.svg" alt="One sentence branches into hook, script, voice, direction, ink and sound, and comes back as a 1080×1920 reel." width="100%">
 
-Claude finds the hook, writes the script, picks a narrator, directs the shots (sets, poses, scribbles, transitions), shows you a storyboard, then renders the MP4 with voice, effects and music mixed to Instagram loudness.
+You approve twice, the plan and the storyboard; everything else is Claude's job.
 
 ## Install
 
@@ -45,17 +45,13 @@ Needs Node 18+ and FFmpeg. An [ElevenLabs](https://elevenlabs.io) key is optiona
 
 That's it. You approve the plan and the storyboard; Claude does the rest.
 
-## A cast, not a mascot
-
-<img src="docs/assets/cast.png" alt="Seven randomly generated ink characters" width="100%">
-
-Every reel gets new characters: hair, faces, poses and accessories are generated, so nobody repeats. They blink, talk, wave, walk, sit and draw themselves on.
-
 ## What's inside
 
 | | |
 |---|---|
 | **Ink engine** | Wobbly lines that boil, stroke-on reveals, paper grain. Every frame is a pure function of time. |
+| **A cast, not a mascot** | Characters are generated per reel, so nobody repeats. |
+| **Camera** | Push-ins, dolly-outs, whip-pans and 3D perspective planes. |
 | **Director** | Reads your script and picks the opener, set, poses, scribbles and transitions for each beat. |
 | **Sets & props** | Office, studio, podcast, park, city, living room; 22 props. |
 | **Voice & sound** | Narrator cast from the script's tone, word-synced captions, effects and music, mixed to −14 LUFS. |
