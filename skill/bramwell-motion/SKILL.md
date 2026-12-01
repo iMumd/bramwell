@@ -72,6 +72,7 @@ Previews can use `--scale 0.5` for speed; they are still delivered at 1080×1920
 - `type.js` — `layout` (word boxes), `words` (rise/ink/pop/type), `find`/`span` (to annotate the exact word), `captions` (voice-synced), `label`.
 - `brand.js` — `logo`, `mark`, `chrome`, `card`, `button`, `toast`, `guides`.
 - `timeline.js` — `at`/`until` (word anchors), `loadWords`, `beats`, `cueSheet`.
+- `camera.js` — `keys(t, [[time, {x, y, z}], …])` for keyframed moves, `camOn(ctx, cam)` to shoot one world through a moving lens (push-ins, dolly-outs, whip-pans), `toScreen`, and `plane(ctx, canvas, {cx, cy, k, ry, rz})` to turn any flat thing (a phone, a card) in 3D perspective. Prefer one continuous camera over cuts when the story allows it.
 
 ## 5 · Guides — load only what the step needs
 | File | Load for |
