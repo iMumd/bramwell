@@ -8,7 +8,9 @@ Open, customisable, bigger.
 - **Openers:** `openers.js` with 7 premium intros (inkSplat, penTitle, walkIn, countdown, castCall, logoSting, scratchReveal), each with its own sound cues.
 - **Cast:** accessories (headphones, beret, bowtie, scarf, mustache, earring) and `extendCast` for new hairs, poses and accessories.
 - **Customisation:** per-project `bramwell.config.json` (palette, fonts, allow-lists, voices) and `extend.js`; machine-wide user defaults.
-- **Docs:** openers-and-sets, customize and tips references; examples for sets, openers and a custom project.
+- **Auto-direction:** `direct.mjs` + `director.js` read the script (and the voice timings) and pick the opener, set, poses, stressed-word scribbles, a transition per cut and the sound cues, each with a reason. Overrides via `direction` in `bramwell.config.json`.
+- **Transitions:** `transitions.js` with inkWipe, inkIris, scribbleOut, paperSlide, hatchWipe, blink and cut; `playPlan` plays a director plan.
+- **Docs:** direction, openers-and-sets, customize and tips references; examples for sets, openers and a custom project.
 
 
 ## 1.0.0 — 2026-12-01
