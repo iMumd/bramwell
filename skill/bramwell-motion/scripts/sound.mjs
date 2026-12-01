@@ -47,6 +47,18 @@ function place(x, at, gain = 0, pan = 0, rate = 1) {
   }
 }
 
+/** Library/AI takes vary wildly in level and lead-in: trim leading silence
+ *  (transient lands on the cue) and peak-normalise to the procedural kit's level. */
+function prepSfx(x, peak = 0.8) {
+  let m = 0; for (const v of x) m = Math.max(m, Math.abs(v));
+  if (m === 0) return x;
+  let s = 0; while (s < x.length && Math.abs(x[s]) < m * 0.04) s++;
+  s = Math.max(0, s - Math.round(0.004 * SR));
+  const y = x.slice(s), k = peak / m;
+  for (let i = 0; i < y.length; i++) y[i] *= k;
+  return y;
+}
+
 // 2) voice
 let voiceEnv = null;
 if (sound.voice && existsSync(P(sound.voice))) {
@@ -76,7 +88,7 @@ for (const c of cues) {
   const name = c.sfx, key = `${name}|${c.seed ?? ''}`;
   if (!cache.has(key)) {
     const f = ['wav', 'mp3', 'ogg', 'flac'].map(e => P(`audio/sfx/${name}.${e}`)).find(existsSync);
-    cache.set(key, f ? decode(f) : synth(name, { seed: c.seed ?? 1 }));
+    cache.set(key, f ? prepSfx(decode(f)) : synth(name, { seed: c.seed ?? 1 }));
     used[name] = f ? path.relative(project, f) : 'procedural';
   }
   place(cache.get(key), c.t + (c.offset || 0), c.gain ?? -8, c.pan ?? 0, c.rate ?? 1);
