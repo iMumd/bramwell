@@ -51,7 +51,7 @@ node $S/engine/render.mjs reels/my-reel --out renders/my-reel-v1.mp4 --audio aud
 ```
 skill/bramwell-motion/   the skill: SKILL.md, engine/, audio/, scripts/, reference/, templates/, brand/
 reels/opening/           the launch reel, source to final MP4
-web/                     bramwell.me
+# website: github.com/iMumd/bramwell.me (separate repo)
 ```
 
 ### Brand
