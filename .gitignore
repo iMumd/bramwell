@@ -1,0 +1,10 @@
+node_modules/
+.cache/
+cache/
+**/frames/
+**/stills/
+*.log
+.env
+.DS_Store
+# renders are versioned only when explicitly added under reels/*/final/
+reels/*/renders/
