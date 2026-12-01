@@ -19,7 +19,10 @@
 
 ## How it works
 
-<img src="docs/assets/how-it-works.svg" alt="One sentence branches into hook, script, voice, direction, ink and sound, and comes back as a 1080×1920 reel." width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
+  <img src="docs/assets/how-it-works.svg" alt="One sentence branches into hook, script, voice, direction, ink and sound, and comes back as a 1080×1920 reel." width="100%">
+</picture>
 
 You approve twice, the plan and the storyboard; everything else is Claude's job.
 
