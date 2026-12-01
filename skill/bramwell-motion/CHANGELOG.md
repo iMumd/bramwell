@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0 — 2026-12-01
+- **Camera:** `camera.js` with keyframed moves (`keys`), a world camera (`camOn`, `toScreen`) for push-ins, dolly-outs and whip-pans, and `plane()` to turn any canvas in 3D perspective (phones, cards, posters). Smoke test in `examples/camera`.
+
 ## 1.1.1 — 2026-12-01
 - **Cast:** seated legs: `legs: 'sit'` and `'sitCross'` (one leg crossed over the other) for sofa and bench scenes.
 - **Director:** reads real voice timings from `vo.words.json` (it was silently falling back to estimates), scratches out dismissed words ("not even an *animator*"), keeps the CTA's house wipe.
