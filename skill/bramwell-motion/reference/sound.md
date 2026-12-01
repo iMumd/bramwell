@@ -9,16 +9,25 @@ Every reel ships with sound: narration, effects on every meaningful motion, and 
 
 The mixer resolves each cue name in that order automatically.
 
-## Voice (Eleven v4)
-| Voice | ID | When |
-|---|---|---|
-| **George** — British, warm storyteller (default) | `JBFqnCBsd6RMkjVDRZzb` | The brand voice: dry, civilised, kind |
-| Daniel — British broadcaster | `onwK4e9ZLuTAKqWW03F9` | More formal, news-like |
-| Lily — British, velvety, confident | `pFZP5JQG7iQjIQuC4Bku` | A female lead with the same dryness |
-| Alice — British, clear educator | `Xb7hH8MSUJpSbSDYk0k2` | How-to and tutorial reels |
+## Voice (Eleven v4): cast automatically
+`eleven.mjs cast <proj>` (free) reads the script, weights the hook highest, scores seven tones and picks a narrator plus v4 settings from `audio/voices.json`. `tts` does the same when `--voice auto` (the default).
 
-`eleven.mjs voices --search british` lists what the account has. Use one voice per series.
-Plan limits: on the Starter tier only `mp3_44100_128` is allowed, which is the default. Check `eleven.mjs credits` before spending.
+| Tone | Signals | Pool (first pick first) |
+|---|---|---|
+| dry | "bold choice", "apparently", "still using", ellipses, questions without exclamation marks | George, Lily, Callum, Laura |
+| story | "once", "never", "secret", "turns out" | George, Brian, Lily, Callum |
+| energetic | "stop", "wait", "you need", exclamation marks, short words | Liam, Laura, Charlie, Jessica |
+| teach | "how to", "steps", numbers, "mistake" | Alice, Matilda, River, Daniel |
+| warm | "you", "together", "home", "gentle" | Brian, Matilda, Will, George |
+| formal | "introducing", "today", "available", "launch" | Daniel, Eric, Lily, Alice |
+| playful | "pov", "me when", "oops", "tiny" | Jessica, Callum, Will, Liam |
+
+- With no signal, it falls back to the house voice (George).
+- The choice is reproducible: the same script always gets the same voice.
+- Steer it with `--tone`, `--gender`, `--accent`, or pin a voice with `--voice <id>` or the project's `audio.voice`.
+- Add voices (cloned or from the library) to `audio.voices` in `bramwell.config.json`; they join the pool.
+- `eleven.mjs voices --search british` lists what the account actually has.
+- Plan limits: `mp3_44100_128` works on every plan and is the default. Check `eleven.mjs credits` before spending.
 
 ## Signature SFX (ElevenLabs sound-generation)
 Write prompts as **material + action + mic**, keep them short and say "dry":

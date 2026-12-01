@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 — 2026-12-01
+Open, customisable, bigger.
+- **Setup:** interactive `setup.mjs` with a hidden, verified ElevenLabs key prompt, stored `chmod 600` in `~/.config/bramwell-motion/`; default narrator; `--check` for CI.
+- **Voice casting:** `eleven.mjs cast` and `tts --voice auto` read the script's tone (hook weighted) and cast from a verified catalogue of 14 ElevenLabs voices with tuned v4 settings.
+- **Environments:** `env.js` with 22 ink props and 7 sets (office, studio, podcast, park, city, livingRoom, blank), soft-ink staging, `defineProp`/`defineSet`.
+- **Openers:** `openers.js` with 7 premium intros (inkSplat, penTitle, walkIn, countdown, castCall, logoSting, scratchReveal), each with its own sound cues.
+- **Cast:** accessories (headphones, beret, bowtie, scarf, mustache, earring) and `extendCast` for new hairs, poses and accessories.
+- **Customisation:** per-project `bramwell.config.json` (palette, fonts, allow-lists, voices) and `extend.js`; machine-wide user defaults.
+- **Docs:** openers-and-sets, customize and tips references; examples for sets, openers and a custom project.
+
+
 ## 1.0.0 — 2026-12-01
 First release.
 - Ink engine: seeded wobbly lines with line boil, stroke-on, pressure, paper grain.
