@@ -1,7 +1,0 @@
-[
-  { "name": "draw-on",    "dur": 1.0, "prompt": "Close-up felt-tip pen quickly sketching a small doodle on thick paper, dry, intimate, no reverb" },
-  { "name": "scratch",    "dur": 0.6, "prompt": "Aggressive fast pen scribble scratching out a drawing on paper, zigzag strokes, dry close mic" },
-  { "name": "circle",     "dur": 0.7, "prompt": "Marker pen drawing one smooth circle around a word on paper, single confident stroke, dry" },
-  { "name": "wipe",       "dur": 0.7, "prompt": "Soft wet ink brush swoosh across paper, smooth whoosh, short tail, clean" },
-  { "name": "tick-check", "dur": 0.5, "prompt": "Pencil drawing a quick check mark tick on paper followed by a tiny satisfying click" }
-]
