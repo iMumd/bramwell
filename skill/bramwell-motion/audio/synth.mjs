@@ -157,8 +157,20 @@ export function bed({ dur = 30, bpm = 96, seed = 21, root = 261.63 } = {}) {
   return norm(x, 0.5);
 }
 
+/** Signature names used in scenes, mapped to procedural stand-ins. Drop a
+ *  file at <project>/audio/sfx/<name>.mp3 (e.g. from ElevenLabs) to override. */
+export const ALIASES = {
+  'draw-on': ['pen', { dur: 0.9, rate: 9 }],
+  scratch: ['pen', { dur: 0.5, rate: 17 }],
+  circle: ['pen', { dur: 0.6, rate: 7 }],
+  wipe: ['whoosh', { dur: 0.55 }],
+  'tick-check': ['tick', { tone: 2200 }],
+  shuffle: ['paper', { dur: 0.25, bright: 1.4 }],
+};
+
 /** Render a named sound. name may carry params: "pluck:659.25". */
 export function render(name, opts = {}) {
+  if (ALIASES[name]) { const [b, o] = ALIASES[name]; return sounds[b]({ ...o, ...opts }); }
   const [base, arg] = String(name).split(':');
   const fn = sounds[base];
   if (!fn) throw Error(`unknown procedural sound "${base}" — have: ${Object.keys(sounds).join(', ')}`);

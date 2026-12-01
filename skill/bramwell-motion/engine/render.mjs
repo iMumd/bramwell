@@ -64,6 +64,10 @@ try {
   const err = await page.evaluate(() => window.__error);
   if (err) throw Error('Scene failed to load:\n' + err);
   const meta = await page.evaluate(() => window.__meta);
+  // House rule: Bramwell always delivers Instagram Reel size — 1080×1920, 9:16.
+  const REEL = { W: 1080, H: 1920 };
+  if (((meta.W ?? 1080) !== REEL.W || (meta.H ?? 1920) !== REEL.H) && !flag('any-size'))
+    throw Error(`Scene is ${meta.W}×${meta.H}. Bramwell reels are always 1080×1920 (9:16). Fix meta.W/H, or pass --any-size for a deliberate exception.`);
   const fps = Number(opt('fps', meta.fps || 30)), from = Number(opt('from', 0)), to = Number(opt('to', meta.duration));
   const frame = async (t, type) => {
     await page.evaluate(x => window.renderFrame(x), t);
@@ -116,6 +120,8 @@ try {
     const a = ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-i', 'pipe:0'];
     if (audio) a.push('-ss', String(from), '-t', String(to - from), '-i', audio);
     a.push('-map', '0:v:0');
+    // Previews render faster at --scale < 1 but are still delivered at full reel size.
+    if (scale !== 1 && !flag('any-size')) a.push('-vf', 'scale=1080:1920:flags=lanczos');
     if (audio) a.push('-map', '1:a:0', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-af', 'apad');
     const ext = path.extname(out);
     if (alpha && ext === '.mov') a.push('-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le');

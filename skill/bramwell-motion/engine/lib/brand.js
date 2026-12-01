@@ -62,8 +62,8 @@ export function chrome(ctx, o) {
   ctx.save(); ctx.globalAlpha *= a;
   logo(ctx, { x: 72, y: 236, h: 54, dark });
   if (kicker) label(ctx, kicker, W - 150, 263, { align: 'right', size: 26, color: dark ? C.moss : C.muted });
-  label(ctx, 'Ink & scribble motion library', 72, H - 410, { size: 24, color: dark ? C.moss : C.muted });
-  label(ctx, 'bramwell.me', W - 150, H - 410, { size: 24, weight: 600, align: 'right', color: dark ? C.paper : C.ink });
+  label(ctx, 'Ink & scribble motion library', 72, H - 395, { size: 24, color: dark ? C.moss : C.muted });
+  label(ctx, 'bramwell.me', W - 150, H - 395, { size: 24, weight: 600, align: 'right', color: dark ? C.paper : C.ink });
   ctx.restore();
   void t;
 }
