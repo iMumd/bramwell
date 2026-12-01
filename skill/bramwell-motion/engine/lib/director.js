@@ -107,6 +107,8 @@ export function stressWord(text) {
 
 export function pickScribble(text, kind, word) {
   const k = word.toLowerCase().replace(/[^a-z']/g, '');
+  const dismissed = text.toLowerCase().match(/\b(?:not even|not|no|without|no more)\s+(?:an?\s+|the\s+|any\s+)?([a-z']+)/);
+  if (dismissed && dismissed[1] === k) return { kind: 'scratch', why: `"${word}" is what's being dismissed; scratch it out` };
   for (const [name, kws] of SCRIB) if (kws.includes(k)) return { kind: name, why: `"${word}" reads as ${name === 'scratch' ? 'something to cross out' : name}` };
   if (kind === 'contrast') return { kind: 'circle', why: 'the new idea gets circled (the transition already scratched the old one)' };
   if (kind === 'list') return { kind: 'check', why: 'list item; tick it off' };
@@ -127,9 +129,10 @@ export function pickTransition(prev, cur, i, history, energy = 1) {
   else if (cur.kind === 'time') { name = 'paperSlide'; why = 'time passes: turn to a fresh page'; }
   else if (energy < 0.95) { name = 'hatchWipe'; why = 'calm tone: a soft hatch'; }
   else { name = 'inkWipe'; why = 'topic change: ink wipe'; }
-  if (name === last && !['blink', 'cut'].includes(name)) {                       // never the same big move twice in a row
+  if (name === last && !['blink', 'cut'].includes(name) && cur.kind !== 'cta') {  // never the same big move twice in a row (the CTA keeps its house wipe)
     const alt = ['inkWipe', 'paperSlide', 'hatchWipe', 'inkIris'].filter(n => n !== last && (n !== 'inkIris' || !used('inkIris')));
-    name = alt[hash(cur.text) % alt.length]; why += ` (varied: avoided a second ${last} in a row)`;
+    name = alt[hash(cur.text) % alt.length];
+    why = `${{ inkWipe: 'ink wipe', paperSlide: 'a fresh page', hatchWipe: 'a soft hatch', inkIris: 'an iris on the subject' }[name]}, so two ${last}s don't run back to back`;
   }
   return { name, why };
 }
@@ -153,7 +156,7 @@ export function direct(script, o = {}) {
   const where = o.force?.set ? { set: o.force.set, why: 'forced' } : pickSet(script);
 
   // timing: match each beat's first words in the voice timings, else estimate
-  const W = (o.words || []).map(w => ({ ...w, k: String(w.word).toLowerCase().replace(/[^a-z0-9']/g, '') }));
+  const W = (o.words || []).map(w => ({ ...w, k: String(w.word ?? w.w ?? w.text).toLowerCase().replace(/[^a-z0-9']/g, '') }));
   let cursor = 0, est = 0;
   const beats = texts.map((text, i) => {
     const toks = text.toLowerCase().split(/\s+/).map(w => w.replace(/[^a-z0-9']/g, '')).filter(Boolean);
