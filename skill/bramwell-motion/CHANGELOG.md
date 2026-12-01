@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 2026-12-01
+- **Cast:** seated legs: `legs: 'sit'` and `'sitCross'` (one leg crossed over the other) for sofa and bench scenes.
+- **Director:** reads real voice timings from `vo.words.json` (it was silently falling back to estimates), scratches out dismissed words ("not even an *animator*"), keeps the CTA's house wipe.
+
 ## 1.1.0 — 2026-12-01
 Open, customisable, bigger.
 - **Setup:** interactive `setup.mjs` with a hidden, verified ElevenLabs key prompt, stored `chmod 600` in `~/.config/bramwell-motion/`; default narrator; `--check` for CI.

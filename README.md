@@ -1,78 +1,64 @@
-<p>
-  <img src="docs/assets/logo.svg" alt="bramwell.me" height="44">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+    <img src="docs/assets/logo-light.svg" alt="Bramwell" height="52">
+  </picture>
 </p>
 
-# Reels, but civilised.
+<h3 align="center">Reels, but civilised.</h3>
 
-Bramwell is an open-source ink & scribble 2D animation skill for Claude. Describe a reel; it researches the hook, writes the script, casts a narrator, draws the cast in a set, records the voice, adds the sound and hands you a 1080×1920 MP4. Every part of it can be customised.
+<p align="center">A free, open-source skill that lets Claude make hand-drawn animated reels.<br>Describe it in one sentence; get a finished 1080×1920 video with voice and sound.</p>
 
-<p><img src="docs/assets/reel-strip.png" alt="Frames from the opening reel" width="100%"></p>
+<p align="center">
+  <a href="https://github.com/iMumd/bramwell/releases/latest"><b>Download</b></a> ·
+  <a href="https://bramwell.me/docs/">Docs</a> ·
+  <a href="https://bramwell.me">bramwell.me</a>
+</p>
 
----
+<p align="center"><img src="docs/assets/hero.gif" alt="The Bramwell cast: hand-drawn ink characters around an easel" width="100%"></p>
 
-### What's inside
+## How it works
 
-| | |
-|---|---|
-| **Ink engine** | Wobbly hand-drawn lines that boil on twos, stroke-on reveals, squash-and-stretch, paper grain. Deterministic: every frame is a pure function of time. |
-| **A cast, not a mascot** | Random characters: 8 hairstyles, 5 faces, 10 poses, 6 accessories. They blink, talk, wave, walk and draw themselves on. Nobody repeats. |
-| **Sets & props** | 7 ink sets (office, studio, podcast, park, city, living room) and 22 props, drawn in soft ink so the cast pops. |
-| **Openers** | 7 premium intros with their own sound cues: ink splat, pen title, walk-in, countdown, cast call, logo sting, scratch reveal. |
-| **Scribble language** | Underline, circle, arrow, burst, squiggle, scratch-out, hatch, bubble, sketch frame, spiral, plus ink wipes and splats. |
-| **Hooks & scripts** | A trend check every time, three-layer hooks scored on a rubric, five-beat scripts in the Bramwell voice. |
-| **Voice, SFX, music** | Narration auto-cast from the script's tone (14 voices), Eleven v4 with word timings, AI sound effects, Eleven Music beds. An offline procedural kit fills the rest. |
-| **Make it yours** | `bramwell.config.json` for palette, fonts and voices; `extend.js` for new hairs, poses, props, sets and openers. MIT licensed. |
-| **Mix & delivery** | One timeline for picture and sound, music ducked under the voice, −14 LUFS / −1.5 dBTP. Always Reel size. |
-| **Visual QA** | Contact sheets with Instagram safe-zone guides that Claude reviews and fixes before you see anything. |
+<img src="docs/assets/how-it-works.png" alt="1. You ask Claude. 2. It plans and draws. 3. You get the reel." width="100%">
 
-### Install
+Claude finds the hook, writes the script, picks a narrator, directs the shots (sets, poses, scribbles, transitions), shows you a storyboard, then renders the MP4 with voice, effects and music mixed to Instagram loudness.
 
-Easiest: ask Claude Code *"Install the Bramwell skill from github.com/iMumd/bramwell"*. Or by hand, download the skill zip from the [latest release](https://github.com/iMumd/bramwell/releases/latest):
+## Install
+
+The easy way: open Claude Code and say
+
+> Install the Bramwell skill from github.com/iMumd/bramwell
+
+Or by hand:
 
 ```bash
 curl -L https://github.com/iMumd/bramwell/releases/latest/download/bramwell-motion.zip -o bramwell-motion.zip
 unzip bramwell-motion.zip -d ~/.claude/skills/
-node ~/.claude/skills/bramwell-motion/scripts/setup.mjs   # installs what's missing, asks for your ElevenLabs key
+node ~/.claude/skills/bramwell-motion/scripts/setup.mjs
 ```
 
-Needs Node 18+ and FFmpeg. ElevenLabs is optional: the key is entered with hidden input, verified and stored in `~/.config/bramwell-motion/` (chmod 600). `ELEVENLABS_API_KEY` works too.
+Needs Node 18+ and FFmpeg. An [ElevenLabs](https://elevenlabs.io) key is optional (for the voice); setup asks for it with hidden input and keeps it in `~/.config/bramwell-motion/` (chmod 600).
 
-### Make a reel
+## Use
 
-Ask Claude: *"Make a Bramwell reel about …"*. It works in three gates: plan, storyboard, complete preview. By hand:
+> Make a Bramwell reel about my café's new winter menu.
 
-```bash
-S=~/.claude/skills/bramwell-motion
-node $S/scripts/new.mjs reels/my-reel --title "My reel"
-node $S/scripts/eleven.mjs cast reels/my-reel                         # who narrates, and why
-node $S/scripts/eleven.mjs tts reels/my-reel --yes                    # narration + word timings
-node $S/engine/render.mjs reels/my-reel --stills auto --sheet --guides
-node $S/scripts/sound.mjs reels/my-reel                               # mix, measured
-node $S/engine/render.mjs reels/my-reel --out renders/my-reel-v1.mp4 --audio audio/mix.wav
-```
+That's it. You approve the plan and the storyboard; Claude does the rest.
 
-### Repository
+## A cast, not a mascot
 
-```
-skill/bramwell-motion/   the skill: SKILL.md, engine/, audio/, scripts/, reference/, templates/, brand/
-reels/opening/           the launch reel, source to final MP4
-# website: github.com/iMumd/bramwell.me (separate repo)
-```
+<img src="docs/assets/cast.png" alt="Seven randomly generated ink characters" width="100%">
 
-### Docs
+Every reel gets new characters: hair, faces, poses and accessories are generated, so nobody repeats. They blink, talk, wave, walk, sit and draw themselves on.
 
-The full guide, API and tips live at **[docs.bramwell.me](https://docs.bramwell.me)**.
+## What's inside
 
-### Contributing
+| | |
+|---|---|
+| **Ink engine** | Wobbly lines that boil, stroke-on reveals, paper grain. Every frame is a pure function of time. |
+| **Director** | Reads your script and picks the opener, set, poses, scribbles and transitions for each beat. |
+| **Sets & props** | Office, studio, podcast, park, city, living room; 22 props. |
+| **Voice & sound** | Narrator cast from the script's tone, word-synced captions, effects and music, mixed to −14 LUFS. |
+| **Make it yours** | `bramwell.config.json` for colours, fonts and voices; `extend.js` for new poses, props and sets. |
 
-New props, sets, openers and voices are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-### Brand
-
-Paper `#F6F4EC` · Sage `#EDEFE1` · Olive `#3D4535` · Ink `#2B2F25` · Newsreader + Inter. Dry, kind, a bit smug.
-
-### Licence
-
-Code: MIT. The Bramwell name, logo and mark are brand assets. Fonts: SIL OFL. Website illustrations and icons: Icons8. See [LICENSE](LICENSE).
-
-<sub>bramwell.me</sub>
+Full guide and API: **[bramwell.me/docs](https://bramwell.me/docs/)** · Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · MIT [licence](LICENSE).
