@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Bramwell Motion — preflight. Read-only unless you pass --install.
-//   node setup.mjs            check node, ffmpeg, playwright, chromium, ElevenLabs key, sibling skills
+//   node setup.mjs            check node, ffmpeg, playwright, chromium, ElevenLabs key
 //   node setup.mjs --install  install playwright@1.61.0 + chromium into ~/.cache/bramwell-motion/toolkit
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -30,6 +30,3 @@ if (pw) {
   ok(exe && existsSync(exe), 'chromium for playwright', 'node setup.mjs --install   (or set BRAMWELL_CHROMIUM)');
 }
 ok(!!process.env.ELEVENLABS_API_KEY, 'ELEVENLABS_API_KEY set (value hidden)', 'optional: voice/SFX/music via ElevenLabs. Without it the procedural kit still covers SFX + music bed.');
-const skills = path.join(os.homedir(), '.claude/skills');
-ok(existsSync(path.join(skills, 'khaam-motion')), 'sibling: khaam-motion (Arabic kinetic type)', 'optional');
-console.log('ℹ hyperframes: available when the HyperFrames plugin is installed in Claude Code (HTML→video, block registry).');

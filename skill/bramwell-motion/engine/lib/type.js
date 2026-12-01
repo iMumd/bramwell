@@ -122,6 +122,8 @@ export function captions(ctx, wordsT, t, o = {}) {
     const next = wordsT[i + 1];
     if (cur.length >= max || /[.,?!:;—]$/.test(w.w) || (next && next.start - w.end > gap) || !next) { phrases.push(cur); cur = []; }
   });
+  const vis = o.hideFrom != null && t >= o.hideFrom ? null : 1;
+  if (!vis) return;
   const ph = phrases.find(p => t >= p[0].start - 0.08 && t < (p[p.length - 1].end + 0.25));
   if (!ph) return;
   ctx.save();
@@ -134,11 +136,11 @@ export function captions(ctx, wordsT, t, o = {}) {
   ctx.textBaseline = 'alphabetic';
   ph.forEach((w, i) => {
     const spoken = t >= w.start - 0.03, active = spoken && t < w.end + 0.04;
-    ctx.fillStyle = spoken ? C.ink : C.muted;
+    ctx.fillStyle = spoken ? (o.color ?? C.ink) : (o.dim ?? C.muted);
     ctx.globalAlpha = pin * (spoken ? 1 : 0.55);
     ctx.fillText(w.w, cx, y + (1 - pin) * 18);
     if (active) {
-      ctx.fillStyle = C.olive; ctx.globalAlpha = pin;
+      ctx.fillStyle = o.accent ?? C.olive; ctx.globalAlpha = pin;
       const k = ease.outCubic(seg(t, w.start, Math.max(0.12, w.end - w.start)));
       ctx.beginPath(); ctx.roundRect(cx, y + size * 0.22, ws[i] * k, size * 0.12, 4); ctx.fill();
     }
