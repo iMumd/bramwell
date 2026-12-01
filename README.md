@@ -27,9 +27,11 @@ Bramwell is an open-source ink & scribble 2D animation skill for Claude. Describ
 
 ### Install
 
+Easiest: ask Claude Code *"Install the Bramwell skill from github.com/iMumd/bramwell"*. Or by hand, download the skill zip from the [latest release](https://github.com/iMumd/bramwell/releases/latest):
+
 ```bash
-git clone https://github.com/iMumd/bramwell.git
-cp -r bramwell/skill/bramwell-motion ~/.claude/skills/
+curl -L https://github.com/iMumd/bramwell/releases/latest/download/bramwell-motion.zip -o bramwell-motion.zip
+unzip bramwell-motion.zip -d ~/.claude/skills/
 node ~/.claude/skills/bramwell-motion/scripts/setup.mjs   # installs what's missing, asks for your ElevenLabs key
 ```
 

@@ -6,6 +6,5 @@ cache/
 *.log
 .env
 .DS_Store
-# renders are versioned only when explicitly added under reels/*/final/
-reels/*/renders/
-reels/*/audio/mix.wav
+# your reels live outside the skill repo
+reels/
