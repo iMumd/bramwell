@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 — 2026-12-03
+Everything we built by hand for real reels is now part of the skill, so Claude can make them again.
+
+- **Scene kit (`engine/lib/kit.js`):** ink lines, boxes and circles, flat rooms, word-timed text, a frame-0 hook poster, stamps, sticky notes, pills, a typed terminal, cost rows, a feature checklist with icons and ticks, a facecam window, a caption strip, a satirical portrait that reacts, and a comment-for-the-link CTA, each with matching cue helpers.
+- **Talking-head format:** `new.mjs --format talking-head` scaffolds a host in a facecam with the argument on top (hook → problem → solution → features → comment CTA).
+- **Voice timing:** `voiceTrack()` (word index, phrase anchors, `talking(t)`) and `scripts/words.mjs` to list and find narration words.
+- **Camera:** `steps()` + `punch()` for talking-head punch-ins, `handheld()` drift.
+- **Cast:** facecam-friendly `facepalm` pose; `shades`, `chefHat`, `apron` and `asleep` costume pieces.
+- **Captions:** `underline: false`, `weight`; always left-set internally.
+- **Finishing:** `scripts/finish.mjs` (speed-up, cover from frame 0, caption, size/fps/length/loudness checks) and `scripts/wall.mjs` (3×3 proof wall with a pull-out).
+- **Guides:** `reference/formats.md` (talking head, problem first, satire, cinematic proof) and `reference/reach.md` (frame 0, safe zones, pacing, caption template, comment→DM automation).
+- **Brand:** `logo()` accepts `bg: null`, `fg` and `color`.
+
 ## 1.0.0 — 2026-12-01
 First public release.
 
