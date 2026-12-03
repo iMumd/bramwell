@@ -29,6 +29,7 @@ The skill is self-contained: its own ink engine (`engine/`), renderer, ElevenLab
 The user reviews three times. Everything between gates is your internal QA.
 
 **Gate A · Plan (one message).**
+- *Format:* pick one from `reference/formats.md` (talking head, problem first, satire, cinematic proof) and say why in one line.
 - *Hook:* run the trend check in `reference/trends.md` (two or three web searches, dated), then write **3 hooks** with `reference/hooks.md`. Each hook has three layers: the spoken line, the on-screen text, and the 0–3 s motion. Recommend one.
 - *Script:* a beat table (Beat | Voice | Picture | Sound) from `reference/scripts.md`. Use ~2.5 spoken words per second and a 20–35 s target.
 - *Voice:* casting is automatic unless the user or the project config names a voice. Run `eleven.mjs cast <proj>` on the draft script: it reads the tone (dry, story, energetic, teach, warm, formal, playful) with the hook weighted highest, and picks a voice plus v4 settings. Say who was cast and why in one line; the user can swap. Give the estimated credits.
@@ -42,12 +43,12 @@ The user reviews three times. Everything between gates is your internal QA.
 
 **Gate C · Complete preview.** The first video the user sees is complete: picture, voice, SFX and music, at full reel size. Give a summary of five lines at most. Feedback → targeted fixes → next version (`-v2`, `-v3`; never overwrite).
 
-**Final:** the approved timeline is rendered at scale 1 into `final/`, with a cover frame and the post caption.
+**Final:** the approved timeline is rendered at scale 1, then `scripts/finish.mjs` (optional `--speed 1.1`) writes `final/` with the cover (frame 0) and the post caption, and checks size, fps, length and loudness. Write the caption with `reference/reach.md`.
 
 ## 3 · Commands
 ```bash
 S=<skill>                                         # this folder
-node $S/scripts/new.mjs reels/my-reel --title "…" # scaffold from templates/reel
+node $S/scripts/new.mjs reels/my-reel --title "…" [--format talking-head]  # scaffold from templates/<format>
 node $S/scripts/eleven.mjs credits                # free: plan + credits left
 node $S/scripts/eleven.mjs cast reels/my-reel                  # free: who narrates and why
 node $S/scripts/direct.mjs reels/my-reel                        # free: opener, set, poses, scribbles, transitions, cues
@@ -58,6 +59,9 @@ node $S/engine/render.mjs reels/my-reel --stills auto --sheet --guides   # look 
 node $S/scripts/sound.mjs reels/my-reel                                  # → audio/mix.wav, measured
 node $S/engine/render.mjs reels/my-reel --out renders/my-reel-v1.mp4 --audio audio/mix.wav
 node $S/engine/render.mjs reels/my-reel --out renders/overlay.mov --alpha  # transparent ink overlay
+node $S/scripts/words.mjs reels/my-reel --offset 0.2 [--find "phrase"]   # free: word index + time, for anchors
+node $S/scripts/finish.mjs reels/my-reel --in renders/my-reel-v3.mp4 --speed 1.1 --caption plan/caption.txt   # final/, cover, checks
+node $S/scripts/wall.mjs --out cache/wall.mp4 --dur 8 a.mp4@12 b.mp4@5 …  # 3×3 proof wall with a pull-out
 ```
 Previews can use `--scale 0.5` for speed; they are still delivered at 1080×1920.
 
@@ -71,14 +75,17 @@ Previews can use `--scale 0.5` for speed; they are still delivered at 1080×1920
 - `scribbles.js` — `underline`, `circle`, `arrow`, `burst`, `squiggle`, `scratch`, `hatch`, `bubble`, `frame`, `spiral`, `check`, `heart`, `sparkle`, `splat`, `inkWipe`.
 - `type.js` — `layout` (word boxes), `words` (rise/ink/pop/type), `find`/`span` (to annotate the exact word), `captions` (voice-synced), `label`.
 - `brand.js` — `logo`, `mark`, `chrome`, `card`, `button`, `toast`, `guides`.
-- `timeline.js` — `at`/`until` (word anchors), `loadWords`, `beats`, `cueSheet`.
-- `camera.js` — `keys(t, [[time, {x, y, z}], …])` for keyframed moves, `camOn(ctx, cam)` to shoot one world through a moving lens (push-ins, dolly-outs, whip-pans), `toScreen`, and `plane(ctx, canvas, {cx, cy, k, ry, rz})` to turn any flat thing (a phone, a card) in 3D perspective. Prefer one continuous camera over cuts when the story allows it.
+- `timeline.js` — `voiceTrack(words, voiceAt)` → `W(i)`, `at`, `talking(t)`, `from(i)`, `end`; plus `at`/`until`, `loadWords`, `beats`, `cueSheet`.
+- `kit.js` — the scene kit: `use(ctx, t)` then `ln`, `box`, `circ`, `room`, `txt`, `words`, `hook`, `stamp`, `sticky`, `pill`, `terminal`, `rows`, `checklist`, `facecam`, `captionStrip`, `portrait`, `commentCTA` (+ their cue helpers). Build custom scenes from these, not raw canvas calls.
+- `camera.js` — `steps(t, [[t, z]…])` + `punch(ctx, z, ox, oy)` for talking-head punch-ins, `handheld(t)`; `keys(t, [[time, {x, y, z}], …])` for keyframed moves, `camOn(ctx, cam)` to shoot one world through a moving lens (push-ins, dolly-outs, whip-pans), `toScreen`, and `plane(ctx, canvas, {cx, cy, k, ry, rz})` to turn any flat thing (a phone, a card) in 3D perspective. Prefer one continuous camera over cuts when the story allows it.
 
 ## 5 · Guides — load only what the step needs
 | File | Load for |
 |---|---|
 | `reference/trends.md` | Gate A: the current-trend check (always re-run; the snapshot is dated) |
 | `reference/hooks.md` | Gate A: hook families, three-layer hooks, first-3-seconds motion |
+| `reference/formats.md` | Gate A: pick the shape: talking head, problem first, satire, cinematic proof (with build notes) |
+| `reference/reach.md` | Final: frame-0 poster, safe zones, pacing, caption template, comment→DM automation, after posting |
 | `reference/scripts.md` | Gate A: reel formats, beat sheets, the Bramwell voice, writing for Eleven v4 |
 | `reference/animation.md` | Building `scene.js`: ink principles, engine API, motion recipes |
 | `reference/sound.md` | Voice casting, ElevenLabs SFX/music prompts, cue design, mix targets |
@@ -92,5 +99,6 @@ Previews can use `--scale 0.5` for speed; they are still delivered at 1080×1920
 | `examples/sets/`, `examples/openers/`, `examples/transitions/` | Every set, opener and transition back to back |
 | `examples/custom/` | A project with `bramwell.config.json` + `extend.js` (new hair, pose, prop, colours) |
 | `templates/reel/` | The starting point for a new reel |
+| `templates/talking-head/` | Facecam host + argument on top + checklist + comment CTA, built on the kit |
 
 Be truthful in reports: say what you measured (LUFS, frame checks) and what you only inferred. Nobody here can hear like a human. Say so when a mix needs ears.

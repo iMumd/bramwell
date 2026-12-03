@@ -24,6 +24,27 @@ export function camOn(ctx, c, W = 1080, H = 1920) {
 /** World point → screen point under camera c (no roll). */
 export const toScreen = (c, [x, y], W = 1080, H = 1920) => [W / 2 + (x - c.x) * c.z, H / 2 + (y - c.y) * c.z];
 
+/**
+ * Punch-in: the talking-head edit. Zoom about a pivot (default: the speaker's chest)
+ * in hard steps on the big beats, like jump cuts between two camera sizes.
+ *   const z = steps(t, [[0, 1.08], [T.prob, 1], [T.sol, 1.1]]);   // hold each size until the next key
+ *   ctx.save(); punch(ctx, z, 540, 1620); drawCharacter(...); ctx.restore();
+ * `glide` > 0 glides into each step over that many seconds instead of cutting.
+ */
+export function steps(t, list, glide = 0) {
+  let z = list[0][1];
+  for (let i = 0; i < list.length; i++) {
+    const [t0, v] = list[i];
+    if (t < t0) break;
+    const prev = i ? list[i - 1][1] : v;
+    z = glide > 0 ? lerp(prev, v, ease.outCubic(Math.min(1, (t - t0) / glide))) : v;
+  }
+  return z;
+}
+export function punch(ctx, z, ox = 540, oy = 1620) { ctx.translate(ox, oy); ctx.scale(z, z); ctx.translate(-ox, -oy); }
+/** A small handheld drift (deterministic) for talking heads and footage-like frames. */
+export const handheld = (t, amp = 4) => ({ x: Math.sin(t * 0.9) * amp + Math.sin(t * 2.3) * amp * 0.3, y: Math.cos(t * 0.7) * amp * 0.8, r: Math.sin(t * 0.5) * 0.002 * amp });
+
 const FOCAL = 1500;
 /** Screen point of source point (u, v in 0..1) on a plane pose. */
 export function planePoint(src, P, u, v) {

@@ -110,7 +110,8 @@ export function label(ctx, text, x, y, o = {}) {
 /**
  * Voice-synced captions. `wordsT` = [{w, start, end}] (seconds) from the
  * narration alignment. Shows phrases of up to `max` words; the spoken word
- * is ink, the rest muted, with an olive nib underline that slides along.
+ * is ink, the rest muted, with an olive nib underline that slides along
+ * (`underline: false` drops it; `weight`, `color`, `dim`, `left`, `right` tune it).
  */
 export function captions(ctx, wordsT, t, o = {}) {
   const { x = 540, y = 1500, size = 54, max = 4, gap = 0.35, W = 1080 } = o;
@@ -127,7 +128,8 @@ export function captions(ctx, wordsT, t, o = {}) {
   const ph = phrases.find(p => t >= p[0].start - 0.08 && t < (p[p.length - 1].end + 0.25));
   if (!ph) return;
   ctx.save();
-  font(ctx, { family: FONT.text, size, weight: 600, tracking: -0.01 });
+  ctx.textAlign = 'left';
+  font(ctx, { family: FONT.text, size, weight: o.weight ?? 600, tracking: -0.01 });
   const space = ctx.measureText(' ').width, ws = ph.map(w => ctx.measureText(w.w).width);
   const tw = ws.reduce((a, b) => a + b, 0) + space * (ph.length - 1);
   let cx = Math.max(o.left ?? 72, Math.min(x - tw / 2, W - (o.right ?? 150) - tw));
@@ -139,7 +141,7 @@ export function captions(ctx, wordsT, t, o = {}) {
     ctx.fillStyle = spoken ? (o.color ?? C.ink) : (o.dim ?? C.muted);
     ctx.globalAlpha = pin * (spoken ? 1 : 0.55);
     ctx.fillText(w.w, cx, y + (1 - pin) * 18);
-    if (active) {
+    if (active && o.underline !== false) {
       ctx.fillStyle = o.accent ?? C.olive; ctx.globalAlpha = pin;
       const k = ease.outCubic(seg(t, w.start, Math.max(0.12, w.end - w.start)));
       ctx.beginPath(); ctx.roundRect(cx, y + size * 0.22, ws[i] * k, size * 0.12, 4); ctx.fill();

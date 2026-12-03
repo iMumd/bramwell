@@ -10,7 +10,7 @@ import { C, scrawl, ellipse, coil, fill, line, smooth, wobble, shadow } from './
 
 export const HAIRS = ['messy', 'pony', 'bun', 'short', 'bald', 'spiky', 'cap', 'long'];
 export const FACES = ['sarcastic', 'deadpan', 'smile', 'open'];
-export const POSES = ['down', 'wave', 'point', 'think', 'shrug', 'pen', 'crossed'];
+export const POSES = ['down', 'wave', 'point', 'think', 'shrug', 'pen', 'crossed'];   // + cheer, hold, pointL, facepalm (in ARMS, not random)
 export { SH, HIP };
 const POSE_FACE = { down: 'sarcastic', wave: 'smile', point: 'sarcastic', think: 'deadpan', shrug: 'sarcastic', pen: 'smile', crossed: 'deadpan', cheer: 'open', hold: 'smile' };
 
@@ -27,6 +27,7 @@ export const ARMS = {
   cheer:   [[SH, [76, 98], [70, 72]],   [SH, [124, 98], [130, 72]]],
   hold:    [[SH, [84, 130], [92, 140]], [SH, [116, 130], [108, 140]]],
   pointL:  [[SH, [74, 112], [48, 104]], [SH, [114, 128], [120, 150]]],
+  facepalm:[[SH, [76, 102], [70, 70]],   [SH, [124, 102], [130, 70]]],   // both hands to the head: "not again"
 };
 export const LEGS = {
   stand: [[HIP, [92, 196], [88, 224]], [HIP, [108, 196], [112, 224]]],
@@ -101,6 +102,32 @@ const ACCESSORIES = {
   scarf: ({ L, C }) => [L([[82, 98], [100, 104], [118, 98]], { w: 7, color: C.olive }), L([[110, 102], [114, 126]], { w: 6, color: C.olive })],
   mustache: ({ L }) => [L([[86, 82], [93, 78], [100, 81], [107, 78], [114, 82]], { w: 3, noWobble: true })],
   earring: ({ F, C }) => [F((ctx) => { ctx.beginPath(); ctx.arc(134, 80, 3.2, 0, Math.PI * 2); ctx.fillStyle = C.olive; ctx.fill(); })],
+  // costume pieces
+  shades: ({ F, C }) => [F((ctx) => {
+    ctx.fillStyle = C.ink; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.roundRect(77, 56, 21, 13, 5); ctx.roundRect(102, 56, 21, 13, 5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(98, 60); ctx.lineTo(102, 60); ctx.moveTo(77, 59); ctx.lineTo(68, 56); ctx.moveTo(123, 59); ctx.lineTo(132, 56); ctx.stroke();
+    ctx.strokeStyle = C.white; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(81, 59); ctx.lineTo(86, 59); ctx.moveTo(106, 59); ctx.lineTo(111, 59); ctx.stroke();
+  })],
+  chefHat: ({ F, C }) => [F((ctx) => {
+    ctx.fillStyle = C.white; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.roundRect(74, 22, 52, 16, 3); ctx.fill(); ctx.stroke();
+    [[82, 14, 13], [100, 6, 16], [118, 14, 13]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+    ctx.beginPath(); ctx.rect(76, 14, 48, 10); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(88, 24); ctx.lineTo(88, 36); ctx.moveTo(100, 24); ctx.lineTo(100, 36); ctx.moveTo(112, 24); ctx.lineTo(112, 36); ctx.lineWidth = 1.4; ctx.stroke();
+  })],
+  apron: ({ F, C }) => [F((ctx) => {
+    ctx.fillStyle = C.white; ctx.strokeStyle = C.ink; ctx.lineWidth = 2.2; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(90, 112); ctx.lineTo(110, 112); ctx.lineTo(114, 140); ctx.lineTo(116, 176); ctx.lineTo(84, 176); ctx.lineTo(86, 140); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(90, 112); ctx.lineTo(96, 100); ctx.moveTo(110, 112); ctx.lineTo(104, 100); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(86, 140); ctx.lineTo(114, 140); ctx.strokeStyle = C.olive; ctx.lineWidth = 3; ctx.stroke();
+  })],
+  // closed eyes, for sleeping or "I can't look": paints over the eyes and draws two soft curves
+  asleep: ({ F, C }) => [F((ctx) => {
+    ctx.fillStyle = C.white; ctx.fillRect(78, 54, 44, 18);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+    [88, 112].forEach((x) => { ctx.beginPath(); ctx.moveTo(x - 7, 62); ctx.quadraticCurveTo(x, 67, x + 7, 62); ctx.stroke(); });
+  })],
 };
 export const ACCESSORY_NAMES = Object.keys(ACCESSORIES);
 

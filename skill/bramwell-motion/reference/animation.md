@@ -34,7 +34,8 @@ drawCharacter(ctx, c, { x, y: 1310, s: 2, t,
   pop: seg(t, 1, 0.45),               // or squash in
   pose: 'wave', from: 'down', poseK: seg(t, 2, 0.3),  // blend poses
   face: 'open' | 'smile' | 'sarcastic' | 'deadpan' | 'surprised', talk: true, look: -2, walk: true, tilt: 0.05 });
-// hairs: messy pony bun short bald spiky cap long · poses: down wave point think shrug pen crossed cheer hold pointL
+// hairs: messy pony bun short bald spiky cap long · poses: down wave point think shrug pen crossed cheer hold pointL facepalm
+// accessories: headphones beret bowtie scarf mustache earring · costume pieces: shades chefHat apron asleep
 
 // type
 const L = layout(ctx, ['Reels, but', 'civilised.'], { x: 72, y: 440, size: 150 });
@@ -52,6 +53,32 @@ S.check · S.heart · S.sparkle · S.splat · S.inkWipe({W,H,p,color})
 logo(ctx, { x, y, h, tile, draw, word, dark }) · mark(...) · chrome(ctx, { kicker, p, dark })
 card(ctx, { x, y, w, h, p }) · button(ctx, { x, y, text, kind, p, press, arrow }) · toast(ctx, { y, text, p })
 ```
+
+## The scene kit (`kit.js`) — start here for anything custom
+Bind once per frame, then build from blocks instead of raw canvas calls:
+```js
+import * as K from '/engine/lib/kit.js';
+import { voiceTrack, loadWords } from '/engine/lib/timeline.js';
+let V = voiceTrack([]);
+export async function init() { V = voiceTrack(await loadWords(), sound.voiceAt); }   // V.W(i), V.at('phrase', fb), V.talking(t), V.from(i)
+export function draw(ctx, t) { K.use(ctx, t); … }
+```
+| Block | Use |
+|---|---|
+| `ln(pts, id, o)` · `box(x,y,w,h,fill,o)` · `circ(cx,cy,r,fill,id,o)` · `room(wall, floor)` | Boiling ink line, flat outlined box, hand-drawn circle, a flat room |
+| `txt(s,x,y,size,o)` · `measure` · `words([[s, at, color]…], cx, y, size)` · `kicker` | Text; a line whose words rise on their spoken times; spaced capitals |
+| `hook(lines, {y, size, circleAt, underlineAt})` | Frame-0 poster: settles from 1.08×, last line olive italic, circle + underline |
+| `stamp(word, x, y, p)` · `sticky(x, y, top, big)` · `pill(cx, cy, s, {p})` | Joke props and labels |
+| `terminal(x,y,w,h,'> command', {at, dur})` + `typingCues` | One typed command, caret, key cues |
+| `rows([[label, value, at, hot]…])` | Cost/time rows that tick in on their words |
+| `checklist([[label, at, icon]…], {who})` + `checklistCues` · `icon(kind)` | Features ticked on their words (quote cast wave note play clock spark) |
+| `facecam({rect, who, z, pose, talk, wall, front})` | Talking-head window with back wall, punch-in, REC badge |
+| `captionStrip(words, {x,y,w})` | White strip captions, centred, no underline |
+| `portrait(x,y,w,h,{eyes, grin, shades})` | Satirical framed portrait that reacts |
+| `commentCTA('KEYWORD', {at, linkAt})` + `commentCTACues` | The comment-for-the-link end beat |
+| `fadeIn(t, at)` · `pop(t, at)` · `outBounce(p)` | Easing shorthands |
+Camera for talking heads: `const z = steps(t, [[0, 1.08], [T.b, 1], …]); punch(ctx, z, 540, 1620)`; `handheld(t)` adds a small drift.
+Find word indices with `node <skill>/scripts/words.mjs <proj> --offset <voiceAt>` (or `--find "phrase"`).
 
 ## Recipes
 - **Cast shuffle:** swap the spec at times `[t1, t2]`. Around each swap, pop out in 0.09 s, pop in over 0.3 s, plus a small `burst`. Add a `pop` cue per character with rising `rate` (1.0, 1.1, 1.2).
