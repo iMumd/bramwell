@@ -1,0 +1,5 @@
+[
+  { "name": "draw-on", "dur": 1.0, "prompt": "Close-up felt-tip pen quickly sketching a small doodle on thick paper, dry, intimate, no reverb" },
+  { "name": "circle",  "dur": 0.7, "prompt": "Marker pen drawing one smooth circle around a word on paper, single confident stroke, dry" },
+  { "name": "wipe",    "dur": 0.7, "prompt": "Soft wet ink brush swoosh across paper, smooth whoosh, short tail, clean" }
+]
