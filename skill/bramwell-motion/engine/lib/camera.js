@@ -29,7 +29,7 @@ export const toScreen = (c, [x, y], W = 1080, H = 1920) => [W / 2 + (x - c.x) * 
  * in hard steps on the big beats, like jump cuts between two camera sizes.
  *   const z = steps(t, [[0, 1.08], [T.prob, 1], [T.sol, 1.1]]);   // hold each size until the next key
  *   ctx.save(); punch(ctx, z, 540, 1620); drawCharacter(...); ctx.restore();
- * `ease` > 0 glides into each step over that many seconds instead of cutting.
+ * `glide` > 0 glides into each step over that many seconds instead of cutting.
  */
 export function steps(t, list, glide = 0) {
   let z = list[0][1];
