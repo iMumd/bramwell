@@ -50,3 +50,28 @@ export function cueSheet() {
   const cue = (t, sfx, o = {}) => { if (Number.isFinite(t)) list.push({ t: +t.toFixed(3), sfx, ...o }); return t; };
   return { cue, list };
 }
+
+/**
+ * Voice track: the narration words shifted onto the reel's clock, with the
+ * helpers every talking scene needs. `offset` = sound.voiceAt.
+ *   const V = voiceTrack(await loadWords(), sound.voiceAt);
+ *   V.W(5)                      → start of the 6th spoken word (fallback if missing)
+ *   V.at('here is the fix', 9)  → start of a phrase
+ *   V.talking(t)                → true while a word is being said (drive `talk`)
+ *   V.from(5)                   → words from index 5 on (for captions)
+ *   V.end                       → end of the last word
+ * Index words with `node <skill>/scripts/words.mjs <proj>` (prints i · time · word).
+ */
+export function voiceTrack(words = [], offset = 0) {
+  const VO = words.map(w => ({ ...w, start: w.start + offset, end: w.end + offset }));
+  return {
+    VO,
+    W: (i, fallback = 0) => VO[i]?.start ?? fallback,
+    E: (i, fallback = 0) => VO[i]?.end ?? fallback,
+    at: (phrase, fallback = null, after = 0) => at(VO, phrase, fallback, after),
+    until: (phrase, fallback = null) => until(VO, phrase, fallback),
+    talking: (t, pad = 0.02) => VO.some(w => t >= w.start - pad && t <= w.end + pad),
+    from: (i, to) => VO.slice(i, to),
+    end: VO.at(-1)?.end ?? null,
+  };
+}
