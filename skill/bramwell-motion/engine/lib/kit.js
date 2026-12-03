@@ -38,6 +38,9 @@ export function circ(cx, cy, r, fill, id, o = {}) {
   ln(pts, id, { fill, w: o.w ?? 5, color: o.color ?? C.ink });
 }
 
+/** A flat room: wall from y `wall` to `floor`, then the floor to the bottom (reusable set for story beats). */
+export function room(wallC, floorC, o = {}) { const w = o.wall ?? 470, f = o.floor ?? 1500; box(-10, w, 1100, f - w, wallC, { sw: 5 }); box(-10, f, 1100, 1930 - f, floorC, { sw: 5 }); }
+
 /* ───────── type ───────── */
 /** One line of text. o: family (FONT.display|FONT.text), w (weight), style, color, align. */
 export function txt(s, x, y, size, o = {}) {
