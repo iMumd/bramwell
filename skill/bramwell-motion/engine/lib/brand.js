@@ -41,7 +41,8 @@ export function mark(ctx, o) {
 export function logo(ctx, o) {
   paths();
   const { x, y, h = 64, tile = 1, draw = 1, word = 1, dark = false } = o, k = h / 64;
-  mark(ctx, { x, y, size: h, tile, draw, bg: dark ? C.paper : C.olive, fg: dark ? C.olive : C.paper });
+  // bg: null draws the mark without its tile; fg / color recolour the mark and the wordmark
+  mark(ctx, { x, y, size: h, tile, draw, bg: o.bg !== undefined ? o.bg : (dark ? C.paper : C.olive), fg: o.fg ?? (dark ? C.olive : C.paper) });
   if (word <= 0) return;
   ctx.save();
   const m = WORD_TRANSFORM.match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/) || [0, 84, 45];
@@ -50,7 +51,7 @@ export function logo(ctx, o) {
   const e = ease.outExpo(clamp(word));
   ctx.beginPath(); ctx.rect(-12, -60, 200, 80); ctx.clip();
   ctx.translate(-(1 - e) * 60, 0); ctx.globalAlpha *= clamp(word * 1.5);
-  ctx.fillStyle = dark ? C.paper : C.ink; ctx.fill(wordPath);
+  ctx.fillStyle = o.color ?? (dark ? C.paper : C.ink); ctx.fill(wordPath);
   ctx.restore();
 }
 
